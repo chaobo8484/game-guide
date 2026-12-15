@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "tw-shimmer";
+
+/* 浅色主题变量。assistant-ui 的组件基于这些 token 着色。 */
+@theme {
+  /* 页面底色用极浅灰，让白色输入框卡片能浮起来 */
+  --color-background: #fafafa;
+  --color-foreground: #18181b;
+
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #71717a;
+
+  --color-border: #e4e4e7;
+  --color-input: #e4e4e7;
+
+  /* accent 是 shadcn 的「悬停高亮」语义，不是品牌色。
+     组件里大量 hover:bg-accent / focus:bg-accent，若设成蓝色，
+     所有悬停都会变成蓝底。这里用中性灰。
+     #f3f3f6 对白底约 1.11：非常轻的底色变化，只在悬停/选中时隐约可见。 */
+  --color-accent: #f3f3f6;
+  --color-accent-foreground: #18181b;
+
+  /* 品牌色单独一个 token，只用于强调元素（圆点、聚焦边框、选中态） */
+  --color-brand: #2563eb;
+  --color-brand-foreground: #ffffff;
+
+  --color-primary: #18181b;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #f4f4f5;
+  --color-secondary-foreground: #18181b;
+
+  /* 卡片纯白，浮在浅灰底上 */
+  --color-card: #ffffff;
+  --color-card-foreground: #18181b;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #18181b;
+
+  --color-destructive: #dc2626;
+
+  --color-ring: #a1a1aa;
+  --radius: 0.625rem;
+}
+
+/*
+ * Tailwind v4 的 dark: 默认跟随系统偏好（prefers-color-scheme）。
+ * 组件里写了不少 dark: 变体，若系统是深色模式会覆盖掉浅色主题。
+ * 这里改成"仅当存在 .dark 类时生效"，而我们从不添加该类，
+ * 因此 dark: 样式永不触发，浅色主题始终一致。
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  /* 让滚动条、原生输入框等跟随浅色 */
+  color-scheme: light;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Noto Sans SC',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+
+@custom-variant data-closed (&:where([data-state="closed"], [data-closed]:not([data-closed="false"])));
+
+@theme inline {
+  @keyframes collapsible-down {
+  from {
+    height: 0;
+    }
+  to {
+    height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  }
+  @keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  to {
+    height: 0;
+    }
+  }
+
+  /* assistant-ui 的 tool-group / tool-fallback 用到 blur-in / blur-out，
+     tw-animate-css 未提供，这里补上。 */
+  --animate-blur-in: blur-in 0.3s ease-out both;
+  --animate-blur-out: blur-out 0.2s ease-in both;
+
+  @keyframes blur-in {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes blur-out {
+    from {
+      opacity: 1;
+      filter: blur(0);
+    }
+    to {
+      opacity: 0;
+      filter: blur(2px);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- 模型选择器 */
+
+/* 展开：从下方淡入并轻微上移，与触发按钮形成空间关联 */
+@keyframes model-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 关闭：快速淡出并下沉，比展开更快，符合"进入慢、退出快"的直觉 */
+@keyframes model-menu-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(2px) scale(0.98);
+  }
+}
+
+@keyframes model-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes model-item-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* 选中勾：轻微回弹，给"已选中"一个触感 */
+@keyframes check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------- 对话 */
+
+/* 「正在生成」的三个圆点，依次跳动形成波浪 */
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------------------------------------------------------------- 滚动条 */
+
+/*
+ * quiet-scrollbar：隐藏滚动条外观但保留滚动能力。
+ *
+ * 复刻自 project_pluribus/docs/thread-viewport-replica.md。
+ * 两个关键点：
+ *   1. thumb 用「边框当 padding」的技巧做出细条（background-clip: content-box）
+ *   2. 9 条 stepper 规则不是冗余——Chromium 对 ::-webkit-scrollbar-button
+ *      的 display:none 支持不可靠，每条都要再用 0×0 几何归零，
+ *      否则那个方向的箭头会露出来
+ */
+@utility quiet-scrollbar {
+  &::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--color-foreground) 20%, transparent);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 9999px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--color-foreground) 35%, transparent);
+  }
+
+  &::-webkit-scrollbar-button,
+  &::-webkit-scrollbar-button:single-button,
+  &::-webkit-scrollbar-button:vertical:start:increment,
+  &::-webkit-scrollbar-button:vertical:start:decrement,
+  &::-webkit-scrollbar-button:vertical:end:increment,
+  &::-webkit-scrollbar-button:vertical:end:decrement,
+  &::-webkit-scrollbar-button:horizontal:start:increment,
+  &::-webkit-scrollbar-button:horizontal:start:decrement,
+  &::-webkit-scrollbar-button:horizontal:end:increment,
+  &::-webkit-scrollbar-button:horizontal:end:decrement {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+    width: 0;
+    height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+}
+
+/*
+ * scrollbar-stable：预留滚动条槽位。
+ *
+ * 不加的话，对话从短变长时滚动条出现会挤压内容宽度，
+ * 正文会左右跳一下——长对话里非常明显。
+ */
+@utility scrollbar-stable {
+  scrollbar-gutter: stable;
+}
+
+/* 尊重系统的"减少动态效果"偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

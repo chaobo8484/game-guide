@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "source": "Dimbreath/WutheringData@master",
+  "generatedAt": "2026-12-15T03:14:31Z",
+  "rowCounts": {
+    "roles": 50,
+    "weapons": 112,
+    "roleCurveRows": 96,
+    "weaponCurves": 2
+  },
+  "checksum": "sha256:da06743744096e765b13b286f5395e2e95760ce8b2eb22d2f52a59322119e99a",
+  "notes": [
+    "仅含事实性数值，不含库洛文案（名称由运行时查 MultiText）",
+    "数值已从万分制归一化：500 -> 0.05",
+    "面板 = base * curve(level,breachLevel) / 10000"
+  ]
+}
