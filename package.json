@@ -1,5 +1,5 @@
 {
-  "name": "game-forward",
+  "name": "game-guide",
   "private": true,
   "version": "0.1.0",
   "description": "二游出装推荐工具",
@@ -13,7 +13,7 @@
     "dev": "concurrently --kill-others --names api,web --prefix-colors cyan,magenta \"npm run dev --workspace=api\" \"npm run dev --workspace=web\"",
     "dev:api": "npm run dev --workspace=api",
     "dev:web": "npm run dev --workspace=web",
-    "build": "npm run build --workspace=api && npm run build --workspace=web",
+    "build": "npm run build --workspace=web",
     "typecheck": "npm run typecheck --workspace=shared && npm run typecheck --workspace=api && npm run typecheck --workspace=web",
     "lint": "npm run lint --workspace=web"
   },

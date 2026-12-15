@@ -8,7 +8,16 @@
  * 泄漏面比显式请求头大得多。
  */
 
-const STORAGE_KEY = 'game-forward:llm'
+const STORAGE_KEY = 'game-guide:llm'
+
+/**
+ * 旧版本的存储键。
+ *
+ * 项目从 game-forward 改名为 game-guide，键名跟着变了。
+ * 如果不迁移，用户已配好的 API key 会凭空消失（看起来像"配置丢了"）。
+ * 首次读取时若发现新键不存在、旧键存在，就把旧数据搬过来。
+ */
+const LEGACY_STORAGE_KEY = 'game-forward:llm'
 
 /**
  * 配置变更事件名。
@@ -18,7 +27,7 @@ const STORAGE_KEY = 'game-forward:llm'
  * 而模型选择器（composer）和设置面板是同一页的两个组件，
  * 设置面板改了勾选的模型后，选择器必须立刻跟着变。
  */
-export const LLM_SETTINGS_EVENT = 'game-forward:llm-changed'
+export const LLM_SETTINGS_EVENT = 'game-guide:llm-changed'
 
 /**
  * 预设提供商的 baseUrl。
@@ -80,7 +89,17 @@ const EMPTY: LlmSettings = {
 
 export function loadLlmSettings(): LlmSettings {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    // 先读新键；没有就尝试旧键（改名前的 game-forward:llm）。
+    // 读到旧键就顺手写进新键，之后只走新键。
+    let raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) {
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY)
+      if (legacyRaw) {
+        raw = legacyRaw
+        localStorage.setItem(STORAGE_KEY, legacyRaw)
+        localStorage.removeItem(LEGACY_STORAGE_KEY)
+      }
+    }
     if (!raw) return EMPTY
     const parsed = JSON.parse(raw) as Partial<LlmSettings> & {
       // 旧版本字段，用于迁移

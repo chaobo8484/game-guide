@@ -1,7 +1,7 @@
 /**
  * 前端数据访问层。
  *
- * 数据读取与计算逻辑全部来自 @game-forward/shared，
+ * 数据读取与计算逻辑全部来自 @game-guide/shared，
  * 与 API 服务端共用同一份实现，避免算法不一致。
  */
 
@@ -11,8 +11,8 @@ import {
   indexById,
   maxBreachFor,
   weaponsForRole,
-} from '@game-forward/shared'
-import type { Curves, DataMeta, Role, RoleStats, Weapon } from '@game-forward/shared'
+} from '@game-guide/shared'
+import type { Curves, DataMeta, Role, RoleStats, Weapon } from '@game-guide/shared'
 
 import curvesJson from '@data/curves.json'
 import metaJson from '@data/META.json'

@@ -9,7 +9,7 @@ import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Curves, DataMeta, GameData, Role, Weapon } from '@game-forward/shared'
+import type { Curves, DataMeta, GameData, Role, Weapon } from '@game-guide/shared'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 

@@ -20,7 +20,7 @@ import {
   guessServerId,
   maxBreachFor,
   weaponsForRole,
-} from '@game-forward/shared'
+} from '@game-guide/shared'
 import { loadGameData } from './data.ts'
 import { chat } from './llm/chat.ts'
 import { readCredentials, resolveProvider } from './llm/config.ts'

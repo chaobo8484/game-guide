@@ -25,7 +25,7 @@ export interface ModelInfo {
 
 export type ModelsStatus = 'idle' | 'loading' | 'ready' | 'error'
 
-const CACHE_PREFIX = 'game-forward:models:'
+const CACHE_PREFIX = 'game-guide:models:'
 
 /**
  * 缓存键。

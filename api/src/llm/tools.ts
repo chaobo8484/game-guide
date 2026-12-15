@@ -14,7 +14,7 @@ import {
   computeWeaponAtk,
   maxBreachFor,
   weaponsForRole,
-} from '@game-forward/shared'
+} from '@game-guide/shared'
 import type { ToolDefinition } from './provider.ts'
 import { loadGameData } from '../data.ts'
 

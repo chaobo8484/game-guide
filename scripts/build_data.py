@@ -94,7 +94,7 @@ def fetch_json(path: str, *, offline: bool = False, retries: int = 3) -> Any:
     for attempt in range(retries):
         try:
             log(f"  [fetch] {path} (第 {attempt + 1} 次)")
-            req = urllib.request.Request(url, headers={"User-Agent": "game-forward/build_data"})
+            req = urllib.request.Request(url, headers={"User-Agent": "game-guide/build_data"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 raw = resp.read()
             data = json.loads(raw)
